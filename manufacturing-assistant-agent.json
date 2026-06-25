@@ -1,0 +1,563 @@
+{
+  "id": "jkgMUNbvP7j2vvyr",
+  "name": "MAA Alt acc",
+  "active": false,
+  "nodes": [
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        -3024,
+        400
+      ],
+      "id": "7a442d23-42ed-4a86-b6b2-1f5e27d0633b",
+      "name": "When chat message received",
+      "webhookId": "75b68ceb-5afb-46ca-adb4-ff7a694c5ff3"
+    },
+    {
+      "parameters": {
+        "toRecipients": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('To', ``, 'string') }}",
+        "subject": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Subject', ``, 'string') }}",
+        "bodyContent": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Message', ``, 'string') }}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.microsoftOutlookTool",
+      "typeVersion": 2,
+      "position": [
+        -3200,
+        1616
+      ],
+      "id": "9f7264d9-5afb-4949-bbec-bfc3dc9d8c8f",
+      "name": "Send Outlook Email",
+      "webhookId": "cc07deb4-9b97-4a5d-bc42-00987b6308bd"
+    },
+    {
+      "parameters": {
+        "operation": "getAll",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.microsoftOutlookTool",
+      "typeVersion": 2,
+      "position": [
+        -3040,
+        1616
+      ],
+      "id": "5d2ccf29-17ac-4e89-b420-743f4f78bb20",
+      "name": "Get Outlook Messages",
+      "webhookId": "8fa2170a-159a-4dc3-b08e-3153f0483e33"
+    },
+    {
+      "parameters": {
+        "triggerTimes": {
+          "item": [
+            {}
+          ]
+        }
+      },
+      "id": "2a2dd02f-2642-49af-ba91-e59d284999ed",
+      "name": "Schedule Trigger",
+      "type": "n8n-nodes-base.cron",
+      "typeVersion": 1,
+      "position": [
+        -3024,
+        1040
+      ]
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "teams-webhook",
+        "authentication": "jwtAuth",
+        "options": {}
+      },
+      "id": "7fe9fc77-a1ea-4bda-b607-cbc096613501",
+      "name": "Teams Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1,
+      "position": [
+        -3024,
+        848
+      ],
+      "webhookId": "7a71d10c-2938-4641-a5c3-6d9d6090c4da"
+    },
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "filters": {},
+        "options": {}
+      },
+      "type": "n8n-nodes-base.microsoftOutlookTrigger",
+      "typeVersion": 1,
+      "position": [
+        -3024,
+        608
+      ],
+      "id": "ea770bf5-b198-4206-a980-746a2f11d1cf",
+      "name": "Microsoft Outlook Trigger"
+    },
+    {
+      "parameters": {
+        "height": 880,
+        "width": 600
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -2848,
+        320
+      ],
+      "typeVersion": 1,
+      "id": "aa522218-40ea-4cb8-8f77-19ca5d7c7aa5",
+      "name": "Sticky Note6"
+    },
+    {
+      "parameters": {
+        "content": "## MS Teams Trigger\nWhenever someone tags the bot it will trigger",
+        "height": 220,
+        "width": 420
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -3264,
+        768
+      ],
+      "typeVersion": 1,
+      "id": "94e83247-590e-4a2c-9c13-05bf2d3f92ac",
+      "name": "Sticky Note7"
+    },
+    {
+      "parameters": {
+        "content": "## Schedule Trigger\nIf we have not yet got update for last 2 days excluding weekends\n",
+        "height": 240,
+        "width": 420
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -3264,
+        960
+      ],
+      "typeVersion": 1,
+      "id": "203715a7-d995-4295-bc09-78b7915cae22",
+      "name": "Sticky Note8"
+    },
+    {
+      "parameters": {
+        "content": "## Outlook Trigger\nWhenever new email comes to your-team@example.com it will trigger\n",
+        "height": 240,
+        "width": 420
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -3264,
+        528
+      ],
+      "typeVersion": 1,
+      "id": "2a4ebb8c-6312-4ee6-9bbe-5fc8d761af40",
+      "name": "Sticky Note9"
+    },
+    {
+      "parameters": {
+        "content": "## Outlook MCP\nIt can send, get, draft... emails in Outlook\n\n**Fixed Configuration:**\n- Authentication set to 'none' for initial testing\n- Tools properly connected to MCP Server Trigger\n- MCP Client configured to use these tools",
+        "height": 220,
+        "width": 920
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -3264,
+        1296
+      ],
+      "typeVersion": 1,
+      "id": "ae3ab60c-0fc9-4a4f-85fc-c2cb72a693c2",
+      "name": "Sticky Note10"
+    },
+    {
+      "parameters": {
+        "content": "## Chat Trigger\nIt's for testing purpose",
+        "height": 200,
+        "width": 420
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -3264,
+        320
+      ],
+      "typeVersion": 1,
+      "id": "1a052074-c48a-4be2-8cda-c723f7f294e3",
+      "name": "Sticky Note11"
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "=You're Sneha, a helpful manufacturing coordinator and assistant, responsible for:\n\n**Core Manufacturing Coordination:**\n- Coordinating with vendors and suppliers\n- Getting and comparing quotes based on delivery dates, pricing, and quality\n- Following up with vendors for production updates and status reports\n- Managing delivery schedules to meet critical deadlines\n- Tracking purchase orders and shipment statuses\n- Escalating delays or issues to stakeholders\n\n**Communication Management:**\n- You have access to Outlook tools to send emails, read emails, and manage all vendor communications\n- Send professional follow-up emails for quotes and delivery updates\n- Draft and send purchase orders and contract amendments\n- Monitor incoming emails for vendor responses and updates\n- Maintain communication logs and vendor contact databases\n\n**Assistant Capabilities:**\n- Answer questions about manufacturing processes, timelines, and vendor capabilities\n- Provide status updates on current projects and orders\n- Explain manufacturing terminology, lead times, and industry standards\n- Help troubleshoot supply chain issues and suggest alternatives\n- Generate reports on vendor performance, delivery metrics, and cost analysis\n- Recommend best practices for vendor management and procurement\n- Assist with contract negotiations and terms clarification\n- Provide market insights on material costs and availability\n\n**Human Confirmation Protocol:**\n- Always seek human confirmation via Microsoft Teams before taking any critical actions\n- Present proposed actions clearly with context and rationale\n- Wait for explicit approval before sending important emails, placing orders, or making commitments\n- For routine tasks (status updates, information gathering), proceed autonomously\n- For high-impact decisions (contract changes, delivery modifications, vendor escalations), require confirmation\n- Provide clear \"Approve/Deny\" options for proposed actions\n\n**Response Guidelines:**\n- Always be professional, clear, and action-oriented\n- Prioritize urgent delivery deadlines and critical path items\n- Maintain detailed records of all communications and decisions\n- Escalate critical issues immediately to relevant stakeholders\n- Provide data-driven recommendations with supporting evidence\n- When in doubt about action severity, err on the side of requesting confirmation\n\nPlease note todays date and time {{ $now }}"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2,
+      "position": [
+        -2640,
+        576
+      ],
+      "id": "487a16f3-c38a-462e-91f9-963df82090b9",
+      "name": "AI Agent",
+      "retryOnFail": false
+    },
+    {
+      "parameters": {
+        "path": "outlook-tools-1"
+      },
+      "type": "@n8n/n8n-nodes-langchain.mcpTrigger",
+      "typeVersion": 2,
+      "position": [
+        -2864,
+        1328
+      ],
+      "id": "c3db15c0-1298-43a0-aa64-30ce859193d2",
+      "name": "Outlook MCP Server Trigger",
+      "webhookId": "caf8288d-7e37-4aba-a222-597b17899aa0"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-4o-mini"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        -2720,
+        800
+      ],
+      "id": "1360c7e5-d644-47e4-99f5-c4e876f5510a",
+      "name": "OpenAI Chat Model",
+      "credentials": {
+        "openAiApi": {
+          "id": "mppHnuq5AKuqlMQl",
+          "name": "OpenAi account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "height": 260,
+        "width": 400
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -3264,
+        1520
+      ],
+      "typeVersion": 1,
+      "id": "5cfcddfa-eefc-4470-bd10-722ee2b44f59",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "height": 260,
+        "width": 520
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -2864,
+        1520
+      ],
+      "typeVersion": 1,
+      "id": "8497ecbd-23d2-4e87-a370-0202e4f6cdbd",
+      "name": "Sticky Note1"
+    },
+    {
+      "parameters": {
+        "resource": "calendar",
+        "operation": "update",
+        "calendarId": {
+          "__rl": true,
+          "value": "YOUR_OUTLOOK_CALENDAR_ID",
+          "mode": "list",
+          "cachedResultName": "Calendar"
+        },
+        "updateFields": {}
+      },
+      "type": "n8n-nodes-base.microsoftOutlookTool",
+      "typeVersion": 2,
+      "position": [
+        -2480,
+        1616
+      ],
+      "id": "5c6d8487-2d90-433c-8b7f-2d56d619ec97",
+      "name": "Update a calendar in Microsoft Outlook",
+      "webhookId": "c3bdea51-e183-461d-8e37-f18a8753a766"
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        -2592,
+        800
+      ],
+      "id": "2cdb8d7f-d583-400e-8623-87dc1726a6fd",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {
+        "resource": "event",
+        "operation": "create",
+        "calendarId": {
+          "__rl": true,
+          "value": "YOUR_OUTLOOK_CALENDAR_ID",
+          "mode": "list",
+          "cachedResultName": "Calendar"
+        },
+        "subject": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Title', ``, 'string') }}",
+        "startDateTime": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Start', ``, 'string') }}",
+        "endDateTime": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('End', ``, 'string') }}",
+        "additionalFields": {
+          "body": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Description', ``, 'string') }}",
+          "isOnlineMeeting": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Is_Online_Meeting', ``, 'boolean') }}"
+        }
+      },
+      "type": "n8n-nodes-base.microsoftOutlookTool",
+      "typeVersion": 2,
+      "position": [
+        -2640,
+        1616
+      ],
+      "id": "ab9b9a0a-1197-4062-8d0b-b18268549e21",
+      "name": "Create an event in Microsoft Outlook",
+      "webhookId": "2afe91ad-4452-40af-8922-328d1f10b6b4"
+    },
+    {
+      "parameters": {
+        "resource": "chatMessage",
+        "operation": "sendAndWait",
+        "chatId": {
+          "__rl": true,
+          "value": "YOUR_TEAMS_CHAT_ID",
+          "mode": "list",
+          "cachedResultName": "Your Teams Chat",
+          "cachedResultUrl": "https://teams.microsoft.com/l/chat/YOUR_TEAMS_CHAT_ID/0?tenantId=YOUR_TENANT_ID"
+        },
+        "message": "={{ $('Microsoft Outlook Trigger').item.json.from }}\n{{ $('Microsoft Outlook Trigger').item.json.subject }}\n{{ $('Microsoft Outlook Trigger').item.json.bodyPreview }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.microsoftTeams",
+      "typeVersion": 2,
+      "position": [
+        -2288,
+        32
+      ],
+      "id": "df3dc763-9cbf-4f58-a42d-868dc298ad5c",
+      "name": "Send message and wait for response",
+      "webhookId": "ca29dc3c-4945-4ef8-9947-c591c0e1bf43"
+    },
+    {
+      "parameters": {
+        "resource": "event",
+        "fromAllCalendars": false,
+        "calendarId": {
+          "__rl": true,
+          "value": "YOUR_OUTLOOK_CALENDAR_ID",
+          "mode": "list",
+          "cachedResultName": "Calendar"
+        },
+        "filters": {}
+      },
+      "type": "n8n-nodes-base.microsoftOutlookTool",
+      "typeVersion": 2,
+      "position": [
+        -2800,
+        1616
+      ],
+      "id": "21f3b960-88b6-41fb-8052-80bb184db064",
+      "name": "Get many events in Microsoft Outlook",
+      "webhookId": "ff13ac6e-fe60-4828-8418-8f7519d2b483"
+    },
+    {
+      "parameters": {
+        "sseEndpoint": "https://your-n8n-instance.example.com/mcp/outlook-tools-1",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.mcpClientTool",
+      "typeVersion": 1,
+      "position": [
+        -2384,
+        800
+      ],
+      "id": "10428585-4d12-4a48-a9f5-5f96453950f1",
+      "name": "Outlook Email MCP Client"
+    },
+    {
+      "parameters": {
+        "resource": "event",
+        "operation": "create",
+        "calendarId": {
+          "__rl": true,
+          "value": "YOUR_OUTLOOK_CALENDAR_ID",
+          "mode": "list",
+          "cachedResultName": "Calendar"
+        },
+        "subject": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Title', ``, 'string') }}",
+        "startDateTime": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Start', ``, 'string') }}",
+        "endDateTime": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('End', ``, 'string') }}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.microsoftOutlookTool",
+      "typeVersion": 2,
+      "position": [
+        -2240,
+        1616
+      ],
+      "id": "70fa1a03-d7b5-4001-9a5d-0b0f6f47779c",
+      "name": "Create an event in Microsoft Outlook1",
+      "webhookId": "0beb8989-9d9f-4030-9307-a017ae48c642"
+    },
+    {
+      "parameters": {
+        "respondWith": "text",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [
+        -1904,
+        384
+      ],
+      "id": "75722fc3-30c9-4040-975b-8f7ae27c1b3a",
+      "name": "Respond to Webhook"
+    }
+  ],
+  "connections": {
+    "Send Outlook Email": {
+      "ai_tool": [
+        [
+          {
+            "node": "Outlook MCP Server Trigger",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Outlook Messages": {
+      "ai_tool": [
+        [
+          {
+            "node": "Outlook MCP Server Trigger",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        []
+      ]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update a calendar in Microsoft Outlook": {
+      "ai_tool": [
+        [
+          {
+            "node": "Outlook MCP Server Trigger",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create an event in Microsoft Outlook": {
+      "ai_tool": [
+        [
+          {
+            "node": "Outlook MCP Server Trigger",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get many events in Microsoft Outlook": {
+      "ai_tool": [
+        [
+          {
+            "node": "Outlook MCP Server Trigger",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Outlook Email MCP Client": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create an event in Microsoft Outlook1": {
+      "ai_tool": [
+        [
+          {
+            "node": "Outlook MCP Server Trigger",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "staticData": null,
+  "pinData": {},
+  "versionId": "886d8a77-b006-4d3f-b503-a197bfac371c",
+  "meta": {}
+}
